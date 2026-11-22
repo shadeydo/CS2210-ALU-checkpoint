@@ -10,7 +10,7 @@ These do not include special-purpose registers elsewhere in the CPU:
 CS 2210 Computer Organization
 Clayton Cafiero <cbcafier@uvm.edu>
 
-Deirdre Kaniewski
+Deirdre Kaniewski, Shade Rothkopf
 """
 
 from constants import WORD_SIZE
@@ -36,8 +36,10 @@ class Register:
         return self.value
 
     def write(self, value):
-        if value > MAX_VALUE:
+        if value > self.MAX_VALUE:
             raise ValueError("Value Too Wide")
+        elif value < self.MIN_VALUE:
+            raise ValueError("Value Too Small")
         else:
             self.value = value
 
@@ -68,9 +70,7 @@ class RegisterFile:
         # Make sure `idx` is in the desired range, otherwise raise an
         # `IndexError` with message "Register index out of bounds!" This
         # method needn't have an explicit return. Replace `pass` below.
-        if idx < 0:
-            raise IndexError("Register index out of bounds!")
-        elif idx > NUM_REGISTERS:
+        if idx < 0 or idx >= self.NUM_REGISTERS:
             raise IndexError("Register index out of bounds!")
 
     def _read(self, ra, rb):
@@ -97,7 +97,24 @@ class RegisterFile:
         # to ensure we have valid indices. It should *always* return a tuple,
         # the first element of which is the value at `ra`, the second element
         # of which is the value at `rb` or `None`. Replace `pass` below.
-        pass
+        if ra is None and rb is None:
+            raise TypeError("Cannot read; no source register(s) specified!")
+        elif ra is None:
+            raise TypeError("Cannot read; single register read should specify `ra`!")
+
+
+        self._check_index(ra)
+        ra_result = self.registers[ra].read()
+        
+        if rb is not None:
+            self._check_index(rb)
+            rb_result = self.registers[rb].read()
+        else:
+            rb_result = None
+
+        return (ra_result, rb_result)
+
+
 
 
 
@@ -127,7 +144,15 @@ class RegisterFile:
         # method should call `_check_index()` to ensure index is good. If so,
         # it should call `write()` on the appropriate register, as selected by
         # `rd`. Replace `pass` below.
-        pass
+        if rd is None:
+            raise TypeError("Cannot write; no destination specified!")
+        if data is None:
+            raise TypeError("Cannot write: no data!")
+        
+        self._check_index(rd)
+        self.registers[rd].write(data)
+
+
 
     def execute(self, rd=None, ra=None, rb=None, data=None, write_enable=False):
         """

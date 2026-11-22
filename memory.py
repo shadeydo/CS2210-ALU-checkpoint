@@ -9,7 +9,7 @@ does not protect any region; the CPU checks for stack overflow and underflow.
 CS 2210 Computer Organization
 Clayton Cafiero <cbcafier@uvm.edu>
 
-Shade Rothkopf
+Shade Rothkopf, Deirdre Kaniewski
 """
 
 from constants import WORD_SIZE
