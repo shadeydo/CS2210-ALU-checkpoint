@@ -185,7 +185,10 @@ class Cpu:
                     # Get return address from memory via SP (R7)
                     # Increment SP (use self._set_sp)
                     # Update PC
-                    pass  # complete implementation here
+                    if self.sp >= STACK_TOP:
+                        raise RuntimeError("Stack underflow on RET")
+                    # COME BACK
+                    self.d_mem.write(self.sp, self.sp+1)
                 case "HALT":
                     self._halt = True
                 case _:  # default
