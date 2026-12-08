@@ -5,7 +5,7 @@ A toy 16-bit Harvard architecture CPU.
 CS 2210 Computer Organization
 Clayton Cafiero <cbcafier@uvm.edu>
 
-STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+Deirdre Kaniewski, Shade Rothkopf
 """
 
 from alu import Alu
