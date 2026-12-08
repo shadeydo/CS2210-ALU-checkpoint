@@ -88,12 +88,12 @@ class Cpu:
                     data = upper | lower
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LOAD":
-                    rd = self._decoderd.rd
+                    rd = self._decoded.rd
                     rb = self._decoded.rb
                     offset = self._decoded.imm
                     self._regs.execute(rd=rd,rb=rb, offset=offset, write_enable=True)
                 case "STORE":
-                    ra = self._decoderd.ra
+                    ra = self._decoded.ra
                     rb = self._decoded.rb
                     offset = self._decoded.imm
                     self._regs.execute(rd=ra,rb=rb, offset=offset, write_enable=True)
