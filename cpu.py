@@ -76,7 +76,7 @@ class Cpu:
             # execute...
             match self._decoded.mnem:
                 case "LOADI":
-                    rd = self._decoded.rd.imm
+                    rd = self._decoded.imm
                     data, _ = self._regs.execute(ra=rd)
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LUI":
@@ -88,12 +88,12 @@ class Cpu:
                     data = upper | lower
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LOAD":
-                    rd = self._decoderd.rd
+                    rd = self._decoded.rd
                     rb = self._decoded.rb
                     offset = self._decoded.imm
                     self._regs.execute(rd=rd,rb=rb, offset=offset, write_enable=True)
                 case "STORE":
-                    ra = self._decoderd.ra
+                    ra = self._decoded.ra
                     rb = self._decoded.rb
                     offset = self._decoded.imm
                     self._regs.execute(rd=ra,rb=rb, offset=offset, write_enable=True)
@@ -187,7 +187,7 @@ class Cpu:
                     # Update PC
                     pass  # complete implementation here
                 case "HALT":
-                    pass  # complete implementation here
+                    self._halt = True
                 case _:  # default
                     raise ValueError(
                         "Unknown mnemonic: " + str(self._decoded) + "\n" + str(self._ir)
