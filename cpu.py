@@ -76,8 +76,8 @@ class Cpu:
             # execute...
             match self._decoded.mnem:
                 case "LOADI":
-                    rd = self._decoded.imm
-                    data, _ = self._regs.execute(ra=rd)
+                    rd = self._decoded.rd
+                    data = self._decoded.imm
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LUI":
                     # Load upper immediate (shifted left by 8 bits)
@@ -88,15 +88,15 @@ class Cpu:
                     data = upper | lower
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LOAD":
+                    offset = self._decoded.imm
                     rd = self._decoded.rd
-                    rb = self._decoded.rb
-                    offset = self._decoded.imm
-                    self._regs.execute(rd=rd,rb=rb, offset=offset, write_enable=True)
+                    data = self._i_mem.read(self._decoded.ra+offset)
+                    self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "STORE":
-                    ra = self._decoded.ra
-                    rb = self._decoded.rb
                     offset = self._decoded.imm
-                    self._regs.execute(rd=ra,rb=rb, offset=offset, write_enable=True)
+                    ra = self._decoded.rd
+                    rb = self._decoded.rb+offset
+                    self._regs.execute(ra=ra,rb=rb, write_enable=True)
                 case "ADDI":
                     self._alu.set_op("ADDI")
                     rd = self._decoded.rd
