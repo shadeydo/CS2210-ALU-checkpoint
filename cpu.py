@@ -95,7 +95,7 @@ class Cpu:
                     self._alu.set_op("ADDI")
                     rd = self._decoded.rd
                     ra = self._decoded.ra
-                    rb = self._decoded.rb
+                    rb = self._decoded.imm
                     op_a, op_b = self._regs.execute(ra=ra, rb=rb)
                     result = self._alu.execute(op_a, op_b)
                     self._regs.execute(rd=rd, data=result, write_enable=True)
