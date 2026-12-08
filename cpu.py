@@ -210,8 +210,12 @@ class Cpu:
         self._decoded = Instruction(raw=self._ir)
 
     def _fetch(self):
-        pass  # complete implementation here
+        address = self._pc
+        instruction = self._i_mem.read(address)
+        self._ir = instruction
+        self._pc += 1
 
+        
     def load_program(self, prog):
         self._i_mem.load_program(prog)
 
