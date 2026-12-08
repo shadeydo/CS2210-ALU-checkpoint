@@ -1,0 +1,190 @@
+"""
+Catamount Processing Unit
+A toy 16-bit Harvard architecture CPU.
+
+CS 2210 Computer Organization
+Clayton Cafiero <cbcafier@uvm.edu>
+
+STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+"""
+
+from alu import Alu
+from constants import SP_REG, STACK_BASE, STACK_TOP, WORD_MASK
+from instruction_set import Instruction
+from memory import DataMemory, InstructionMemory
+from register_file import RegisterFile
+
+
+class Cpu:
+    """
+    Catamount Processing Unit
+    """
+
+    def __init__(self, *, alu, regs, d_mem, i_mem):
+        """
+        Initializer called by constructor
+        """
+        self._i_mem = i_mem
+        self._d_mem = d_mem
+        self._regs = regs
+        self._alu = alu
+        self._pc = 0  # program counter
+        self._ir = 0  # instruction register
+        self._decoded = Instruction()
+        self._halt = False
+        # The stack pointer is architectural: R7 (SP_REG). CALL and RET use
+        # it implicitly; programs may read and adjust it like any register.
+        self._regs.execute(rd=SP_REG, data=STACK_TOP, write_enable=True)
+
+    @property
+    def running(self):
+        return not self._halt
+
+    @property
+    def pc(self):
+        return self._pc
+
+    @property
+    def sp(self):
+        """
+        Stack pointer: the value of R7, as an unsigned 16-bit address.
+        """
+        return self.get_reg(SP_REG) & WORD_MASK
+
+    @property
+    def ir(self):
+        return self._ir
+
+    @property
+    def decoded(self):
+        return self._decoded
+
+    def get_reg(self, r):
+        """
+        Public accessor (getter) for single register value.
+        """
+        return self._regs.execute(ra=r)[0]
+
+    def tick(self):
+        """
+        Fetch-decode-execute
+        """
+        if not self._halt:
+            self._fetch()
+            self._decode()
+
+            # execute...
+            match self._decoded.mnem:
+                case "LOADI":
+                    pass  # complete implementation here
+                case "LUI":
+                    # Load upper immediate (shifted left by 8 bits)
+                    rd = self._decoded.rd
+                    upper = self._decoded.imm << 8
+                    lower, _ = self._regs.execute(ra=rd)
+                    lower &= 0x00FF  # clear upper bits
+                    data = upper | lower
+                    self._regs.execute(rd=rd, data=data, write_enable=True)
+                case "LOAD":
+                    pass  # complete implementation here
+                case "STORE":
+                    pass  # complete implementation here
+                case "ADDI":
+                    pass  # complete implementation here
+                case "ADD":
+                    pass  # complete implementation here
+                case "SUB":
+                    pass  # complete implementation here
+                case "AND":
+                    pass  # complete implementation here
+                case "OR":
+                    pass  # complete implementation here
+                case "XOR":
+                    pass  # complete implementation here
+                case "SHFT":
+                    self._alu.set_op("SHFT")
+                    rd = self._decoded.rd
+                    ra = self._decoded.ra
+                    rb = self._decoded.rb
+                    op_a, op_b = self._regs.execute(ra=ra, rb=rb)
+                    result = self._alu.execute(op_a, op_b)
+                    self._regs.execute(rd=rd, data=result, write_enable=True)
+                case "BEQ":
+                    if self._alu.zero:
+                        offset = self.sext(self._decoded.imm, 8)
+                        self._pc += offset  # take branch
+                case "BNE":
+                    pass  # complete implementation here
+                case "BLT":
+                    pass  # complete implementation here
+                case "BGE":
+                    pass  # complete implementation here
+                case "B":
+                    pass  # complete implementation here
+                case "CALL":
+                    # Grow stack downward: SP <-- SP - 1 (SP is R7)
+                    sp = (self.sp - 1) & WORD_MASK
+                    if sp < STACK_BASE:
+                        raise RuntimeError("Stack overflow on CALL")
+                    self._set_sp(sp)
+                    # PC is incremented immediately upon fetch so already
+                    # pointing to next instruction, which is return address.
+                    ret_addr = self._pc  # explicit
+                    self._d_mem.write_enable(True)
+                    # push return address...
+                    self._d_mem.write(sp, ret_addr)
+                    offset = self._decoded.imm
+                    self._pc += self.sext(offset, 8)  # jump to target
+                case "RET":
+                    # Raise RuntimeError("Stack underflow on RET") if the
+                    # stack is empty (SP >= STACK_TOP)
+                    # Get return address from memory via SP (R7)
+                    # Increment SP (use self._set_sp)
+                    # Update PC
+                    pass  # complete implementation here
+                case "HALT":
+                    pass  # complete implementation here
+                case _:  # default
+                    raise ValueError(
+                        "Unknown mnemonic: " + str(self._decoded) + "\n" + str(self._ir)
+                    )
+
+            return True
+        return False
+
+    def _set_sp(self, value):
+        """
+        Write the stack pointer (R7). Not an ALU operation, so the
+        flags are untouched.
+        """
+        self._regs.execute(rd=SP_REG, data=value & WORD_MASK, write_enable=True)
+
+    def _decode(self):
+        """
+        We're effectively delegating decoding to the Instruction class.
+        """
+        self._decoded = Instruction(raw=self._ir)
+
+    def _fetch(self):
+        pass  # complete implementation here
+
+    def load_program(self, prog):
+        self._i_mem.load_program(prog)
+
+    @staticmethod
+    def sext(value, bits=16):
+        mask = (1 << bits) - 1
+        value &= mask
+        sign_bit = 1 << (bits - 1)
+        return (value ^ sign_bit) - sign_bit
+
+
+# Helper function
+def make_cpu(prog=None):
+    alu = Alu()
+    d_mem = DataMemory()
+    i_mem = InstructionMemory()
+    if prog:
+        i_mem.load_program(prog)
+    regs = RegisterFile()
+    return Cpu(alu=alu, d_mem=d_mem, i_mem=i_mem, regs=regs)
