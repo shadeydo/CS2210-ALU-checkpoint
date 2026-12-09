@@ -158,7 +158,8 @@ class Cpu:
                         offset = self.sext(self._decoded.imm, 8)
                         self._pc += offset  # take branch
                 case "BNE":
-                    pass  # complete implementation here
+                    if self._alu.zero == 0:
+                        self._pc += self.sext(self._decoded.imm, 8)
                 case "BLT":
                     pass  # complete implementation here
                 case "BGE":
@@ -187,8 +188,6 @@ class Cpu:
                     # Update PC
                     if self.sp >= STACK_TOP:
                         raise RuntimeError("Stack underflow on RET")
-                    # COME BACK Override program counter with what was stored during call
-                    #self.d_mem.write(self.sp, self.sp+1)
                     self._pc = self._d_mem.read(self.sp)
                     self._set_sp(self._d_mem.sp + 1)
                 case "HALT":
