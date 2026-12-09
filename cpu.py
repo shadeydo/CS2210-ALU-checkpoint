@@ -190,7 +190,7 @@ class Cpu:
                     # COME BACK Override program counter with what was stored during call
                     #self.d_mem.write(self.sp, self.sp+1)
                     self._pc = self._d_mem.read(self.sp)
-                    self._set_sp(self._sp +1)
+                    self._set_sp(self._d_mem.sp + 1)
                 case "HALT":
                     self._halt = True
                 case _:  # default
