@@ -187,9 +187,8 @@ class Cpu:
                     # Update PC
                     if self.sp >= STACK_TOP:
                         raise RuntimeError("Stack underflow on RET")
-                    # COME BACK Overrride Program Counter with what was stored during call
-                    #self.d_mem.write(self.sp, self.sp+1)
-                    self._d_mem
+                    # COME BACK
+                    self.d_mem.write(self.sp, self.sp+1)
                 case "HALT":
                     self._halt = True
                 case _:  # default
