@@ -161,11 +161,13 @@ class Cpu:
                     if self._alu.zero == 0:
                         self._pc += self.sext(self._decoded.imm, 8)
                 case "BLT":
-                    pass  # complete implementation here
+                    if self._alu.negative != self._alu.overflow:
+                        self._pc += self.sext(self._decoded.imm, 8)
                 case "BGE":
-                    pass  # complete implementation here
+                    if self._alu.negative == self._alu.overflow:
+                        self._pc += self.sext(self._decoded.imm, 8)
                 case "B":
-                    pass  # complete implementation here
+                    self._pc += self.sext(self._decoded.imm, 8)
                 case "CALL":
                     # Grow stack downward: SP <-- SP - 1 (SP is R7)
                     sp = (self.sp - 1) & WORD_MASK
