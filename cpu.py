@@ -96,8 +96,11 @@ class Cpu:
                     self._regs.execute(rd=rd,ra=data, write_enable=True)
                 case "STORE":
                     ra = self._decoded.ra
-                    rb = self._decoded.rb + self.sext(self._decoded.imm)
-                    self._regs.execute(rd=ra,rb=rb, write_enable=True)
+                    rb = self._decoded.rb
+                    offset = self.sext(self._decoded.addr, 6)
+                    data, address = self._regs.execute(ra=ra, rb=rb)
+                    self._d_mem.write_enable(True)
+                    self._d_mem.write(address+offset, data)
                 case "ADDI":
                     self._alu.set_op("ADD")
                     rd = self._decoded.rd
