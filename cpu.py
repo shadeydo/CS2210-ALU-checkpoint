@@ -76,7 +76,7 @@ class Cpu:
             # execute...
             match self._decoded.mnem:
                 case "LOADI":
-                    rd = self._decoded.imm
+                    rd = self._decoded.imm << 8
                     data, _ = self._regs.execute(ra=rd)
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LUI":
