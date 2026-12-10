@@ -105,7 +105,7 @@ class Cpu:
                     self._alu.set_op("ADD")
                     rd = self._decoded.rd
                     ra = self._decoded.ra
-                    rb = self.sext(self._decoded.imm, 8)
+                    rb = self.sext(self._decoded.imm, 6)
                     op_a, op_b = self._regs.execute(ra=ra, rb=rb)
                     result = self._alu.execute(op_a, op_b)
                     self._regs.execute(rd=rd, data=result, write_enable=True)
