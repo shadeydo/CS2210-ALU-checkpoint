@@ -91,7 +91,7 @@ class Cpu:
                     rd = self._decoded.rd
                     ra = self._decoded.ra
                     offset = self.sext(self._decoded.addr, 6)
-                    address = self._regs.execute(ra=ra)
+                    address, _ = self._regs.execute(ra=ra)
                     data = self._d_mem.read(address+offset)
                     self._regs.execute(rd=rd,ra=data, write_enable=True)
                 case "STORE":
