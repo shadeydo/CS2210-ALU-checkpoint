@@ -101,7 +101,7 @@ class Cpu:
                     self._alu.set_op("ADDI")
                     rd = self._decoded.rd
                     ra = self._decoded.ra
-                    rb = self._decoded.imm
+                    rb = self.sext(self._decoded.imm, 8)
                     op_a, op_b = self._regs.execute(ra=ra, rb=rb)
                     result = self._alu.execute(op_a, op_b)
                     self._regs.execute(rd=rd, data=result, write_enable=True)
@@ -191,7 +191,7 @@ class Cpu:
                     if self.sp >= STACK_TOP:
                         raise RuntimeError("Stack underflow on RET")
                     self._pc = self._d_mem.read(self.sp)
-                    self._set_sp(self._d_mem.sp + 1)
+                    self._set_sp(self.sp + 1)
                 case "HALT":
                     self._halt = True
                 case _:  # default
