@@ -193,8 +193,9 @@ class Cpu:
                     # Update PC
                     if self.sp >= STACK_TOP:
                         raise RuntimeError("Stack underflow on RET")
-                    self._pc = self._d_mem.read(self.sp)
+                    ret_addr = self._d_mem.read(self.sp)
                     self._set_sp(self.sp + 1)
+                    self._pc = ret_addr
                 case "HALT":
                     self._halt = True
                 case _:  # default
