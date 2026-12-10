@@ -77,7 +77,7 @@ class Cpu:
             match self._decoded.mnem:
                 case "LOADI":
                     rd = self._decoded.rd
-                    data = self.sext(self._decoded.imm, 8)
+                    data = self._decoded.imm & 0x00FF
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LUI":
                     # Load upper immediate (shifted left by 8 bits)
@@ -88,12 +88,13 @@ class Cpu:
                     data = upper | lower
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LOAD":
+                    # Rd <-- MEM[(Ra + signextend(addr6)) mod 2^16]
                     rd = self._decoded.rd
                     ra = self._decoded.ra
                     offset = self.sext(self._decoded.addr, 6)
                     address, _ = self._regs.execute(ra=ra)
-                    data = self._d_mem.read(address+offset)
-                    self._regs.execute(rd=rd,ra=data, write_enable=True)
+                    data = self._d_mem.read((address+offset) % 0x10000)
+                    self._regs.execute(rd=rd,data=data, write_enable=True)
                 case "STORE":
                     ra = self._decoded.ra
                     rb = self._decoded.rb
@@ -104,9 +105,10 @@ class Cpu:
                 case "ADDI":
                     self._alu.set_op("ADD")
                     rd = self._decoded.rd
-                    ra, _ = self._regs.execute(ra=self._decoded.ra)
-                    immediate = self.sext(self._decoded.imm, 6)
-                    result = self._alu.execute(ra, immediate)
+                    ra = self._decoded.ra
+                    imm = self.sext(self._decoded.imm,6)
+                    ra_val, _ = self._regs.execute(ra=ra)
+                    result = self._alu.execute(ra_val, imm)
                     self._regs.execute(rd=rd, data=result, write_enable=True)
                 case "ADD":
                     self._alu.set_op("ADD")
