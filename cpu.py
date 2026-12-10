@@ -76,8 +76,8 @@ class Cpu:
             # execute...
             match self._decoded.mnem:
                 case "LOADI":
-                    rd = self._decoded.imm
-                    data, _ = self._regs.execute(ra=rd)
+                    rd = self._decoded.rd
+                    data = self.sext(self._decoded.imm, 8)
                     self._regs.execute(rd=rd, data=data, write_enable=True)
                 case "LUI":
                     # Load upper immediate (shifted left by 8 bits)
@@ -96,7 +96,7 @@ class Cpu:
                     rb = self._decoded.rb + self.sext(self._decoded.imm)
                     self._regs.execute(rd=ra,rb=rb, write_enable=True)
                 case "ADDI":
-                    self._alu.set_op("ADDI")
+                    self._alu.set_op("ADD")
                     rd = self._decoded.rd
                     ra = self._decoded.ra
                     rb = self.sext(self._decoded.imm, 8)
