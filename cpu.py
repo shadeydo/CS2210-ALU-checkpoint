@@ -104,10 +104,9 @@ class Cpu:
                 case "ADDI":
                     self._alu.set_op("ADD")
                     rd = self._decoded.rd
-                    ra = self._decoded.ra
-                    rb = self.sext(self._decoded.imm, 6)
-                    op_a, op_b = self._regs.execute(ra=ra, rb=rb)
-                    result = self._alu.execute(op_a, op_b)
+                    ra, _ = self._regs.execute(ra=self._decoded.ra)
+                    immediate = self.sext(self._decoded.imm, 6)
+                    result = self._alu.execute(ra, immediate)
                     self._regs.execute(rd=rd, data=result, write_enable=True)
                 case "ADD":
                     self._alu.set_op("ADD")
