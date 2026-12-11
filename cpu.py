@@ -96,12 +96,13 @@ class Cpu:
                     data = self._d_mem.read((address+offset) % 0x10000)
                     self._regs.execute(rd=rd,data=data, write_enable=True)
                 case "STORE":
+                    # MEM[(Rb + signextend(addr6)) mod 2^16] <-- Ra
                     ra = self._decoded.ra
                     rb = self._decoded.rb
                     offset = self.sext(self._decoded.addr, 6)
-                    data, address = self._regs.execute(ra=ra, rb=rb)
+                    data, address = self._regs.execute(ra=ra,rb=rb)
                     self._d_mem.write_enable(True)
-                    self._d_mem.write(address+offset, data)
+                    self._d_mem.write((address+offset) % 0x10000, data)
                 case "ADDI":
                     self._alu.set_op("ADD")
                     rd = self._decoded.rd
@@ -173,6 +174,7 @@ class Cpu:
                         self._pc += self.sext(self._decoded.imm, 8)
                 case "B":
                     self._pc += self.sext(self._decoded.imm, 8)
+                    self._pc %= 0x10000
                 case "CALL":
                     # Grow stack downward: SP <-- SP - 1 (SP is R7)
                     sp = (self.sp - 1) & WORD_MASK
@@ -224,6 +226,8 @@ class Cpu:
     def _fetch(self):
         self._ir = self._i_mem.read(self._pc)
         self._pc += 1
+        # wrap around!
+        self._pc %= 0x10000 
 
         
     def load_program(self, prog):
