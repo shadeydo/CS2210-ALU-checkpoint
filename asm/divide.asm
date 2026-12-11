@@ -1,7 +1,7 @@
 ; Integer division via repeated subtraction
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf, Deirdre Kaniewski
 ;
 ; The tests change the numbers in the two "LOADI" lines below. Keep those
 ; lines in this form (LOADI, not MOV), and keep them above your code.
@@ -20,6 +20,11 @@
     MOV   R4, R1          ; remainder = a
 LOOP:
     ; complete the loop here
+    
+
+    ; increment r3
+    ADDI R3, R3, #1
+    if 
     B     LOOP
 DONE:
     HALT

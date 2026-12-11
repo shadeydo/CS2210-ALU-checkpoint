@@ -1,7 +1,7 @@
 ; Recursive factorial, with a nested multiplication subroutine
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf, Deirdre Kaniewski
 ;
 ; Each level of recursion uses two stack words: the return address and the
 ; one-word frame in which FACT saves its n. The stack must be balanced when

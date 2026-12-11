@@ -1,7 +1,7 @@
 ; Count the number of set bits in a 16-bit word (popcount)
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf, Deirdre Kaniewski
 ;
 ; The tests replace the line marked "@input R1" with other test values.
 ; Keep that marker on the line that loads R1, and keep that line above your

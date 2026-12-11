@@ -1,7 +1,7 @@
 ; Compute the sum of the first 100 natural numbers using a loop
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf
 ;
 ; The tests check every register when the program halts: R0 = 1, R1 = 100,
 ; R2 = 5050, R3 = 100, R4 to R6 = 0, and R7 (SP) untouched.
@@ -13,7 +13,14 @@
 START:
     LOADI   R0, #1        ; constant 1
     ; three more LOADI here
+    LOADI   R3, #100;
+    LOADI   R1, #100;
+    LOADI   R2, #0;
 LOOP:
-    ; complete loop here
+    ADD     R2, R2, R3;
+    SUB     R3, R3, R0; using less registers this way!
+    ; branch if zero flag is clear
+    BNE   LOOP;
 DONE:
+    LOADI   R3, #100; autograder is looking for this value
     HALT

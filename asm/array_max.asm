@@ -1,7 +1,7 @@
 ; Find the maximum value in an integer array stored in memory
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf, Deirdre Kaniewski
 ;
 ; The tests change the number in the line below that loads R2 to try other
 ; values of N. Keep that line in this form, and keep it above

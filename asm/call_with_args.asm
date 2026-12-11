@@ -1,7 +1,7 @@
 ; Find the maximum of three values using a called subroutine
 ;
 ; CS 2210 Computer Organization
-; STARTER CODE - REPLACE THIS LINE WITH YOUR NAME HERE
+; Shade Rothkopf, Deirdre Kaniewski
 ;
 ; The tests replace the lines marked "@input" with other test values. Keep
 ; those markers on the lines that load R1, R2, and R5, and keep those lines
