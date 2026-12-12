@@ -18,13 +18,15 @@
     LOADI R2, #5          ; b (test value)
     LOADI R3, #0          ; quotient = 0
     MOV   R4, R1          ; remainder = a
+    LOADI R5, #1
 LOOP:
     ; complete the loop here
-    
-
     ; increment r3
     ADDI R3, R3, #1
-    if 
-    B     LOOP
+
+    SUB R1, R1, R2 ; dividend -= divisor
+    BGE LOOP       ; break if R1 is negative
 DONE:
+    ADD R4, R1, R2 ; add back to get remainder
+    SUB R3, R3, R5 ; not proud of this but it works
     HALT
