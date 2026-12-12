@@ -27,8 +27,6 @@ MAX:
     ; Add appropriate comparison here
     SUB R4, R1, R2
     BGE   A_GE_B          ; if a >= b, pick a
-
-    CALL B_LT_A
 B_LT_A:
     ; Add appropriate MOV here
     MOV R3, R2

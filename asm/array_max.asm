@@ -28,10 +28,22 @@ SETUP:
     ; memory addresses in a loop.
     STORE R1, [R6 + #0]   ; M[R6] = value
     ; Complete loop body here
+    ADDI R1, R1, #1
+
+    ADDI R4, R4, #1
+    ADDI R6, R6, #1
+
+    SUB R5, R4, R2
     BLT   SETUP           ; if counter < N, continue
 
+
     ; reset counter
+    LOADI R4, #0
+
     ; reset address to base
+    MOV R6, R0
+
+
     LOAD  R3, [R6 + #0]   ; max = M[0]  (seed with first element)
     ; advance past first element (just increment)
     LOADI R4, #1          ; counter = 1  (first element already processed)
@@ -39,7 +51,24 @@ SETUP:
 ; Complete the loop which finds the largest value and stores
 ; the result in R3. Do this work in the loop. Even though we
 ; know the largest value, show that you can write the assembly
-; code to do this.
+; code to do this. 
 
+   
+FIND:
+    
+    SUB R5, R4, R2
+    BGE DONE
+
+    ADDI R4, R4, #1
+
+    ADDI  R6, R6, #1 ; increment to next address
+    LOAD R1, [R6+#0]
+
+
+    SUB R5, R3, R1
+    BGE FIND
+    MOV R3, R1
+    CALL FIND
+    
 DONE:
     HALT
