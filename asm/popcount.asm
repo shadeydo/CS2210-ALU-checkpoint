@@ -18,8 +18,23 @@
     LOADI R1, #0x0F       ; test value (4 set bits)  @input R1
     LOADI R2, #0          ; count = 0
     ; complete the problem setup here
+    LOADI R3, #0;   counter
+    LOADI R4, #16;  limit
+    LOADI R5, #1;   LSB mask
+    MOV R6, #0x8001; R6 = -1
+ 
 LOOP:
-    ; complete loop
-    BLT   LOOP            ; if counter < 16, continue
+    LOADI R0, #1;   throwaway for AND / flag-setting
+    ADDI R3, R3, #1;   i++
+
+    AND R5, R1, R0;    R5 = value & 1
+
+    ADD R2, R2, R5;    R2 += R5
+
+    SHFT R1, R1, R6;   shift value >>
+    
+    SUB R0, R4, R3;    i - limit
+    
+    BNE   LOOP            ; if counter < 16, continue
 DONE:
     HALT
